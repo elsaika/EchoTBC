@@ -1,0 +1,8 @@
+{
+  "sample_rate": 16000,
+  "duration": 0.5,
+  "n_mels": 128,
+  "n_mfcc": 100,
+  "n_fft": 512,
+  "hop_length": 128
+}

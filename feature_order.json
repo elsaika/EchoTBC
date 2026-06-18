@@ -1,0 +1,12 @@
+{
+    "features": [
+        "age",
+        "BMI",
+        "reported_cough_dur",
+        "sex",
+        "weight_loss",
+        "smoke_lweek",
+        "fever",
+        "night_sweats"
+    ]
+}

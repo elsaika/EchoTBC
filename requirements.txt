@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+requests
+numpy
+pandas
+librosa
+tensorflow
+scikit-learn
+joblib
+python-multipart

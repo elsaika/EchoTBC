@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TBCheck - Rekam Batuk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#4a9ee5",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c0c7d2",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#0b1c30",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary-fixed-dim": "#4fdbc8",
+                    "primary-fixed": "#cfe5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-fixed-variant": "#005048",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#004a78",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "secondary-fixed": "#dae2fd",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#d3e4fe",
+                    "inverse-primary": "#99cbff",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "surface": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "on-secondary-container": "#5c647a",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface-variant": "#404750",
+                    "secondary": "#565e74",
+                    "tertiary-fixed": "#71f8e4",
+                    "on-background": "#0b1c30",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#131b2e",
+                    "tertiary": "#006b5f",
+                    "on-tertiary-container": "#003731",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#00629d",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-fixed": "#00201c",
+                    "outline": "#707882",
+                    "primary": "#00629d",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "primary-fixed-dim": "#99cbff",
+                    "on-primary-container": "#003355",
+                    "on-primary-fixed": "#001d33",
+                    "tertiary-container": "#00ab9a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(0, 98, 157, 0.05);
+        }
+        
+        .sophisticated-gradient {
+            background: linear-gradient(to bottom, #eff4ff 0%, #f8f9ff 100%);
+        }
+
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #e5eeff 0%, #dae2fd 100%);
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 158, 229, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(74, 158, 229, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 158, 229, 0); }
+        }
+        
+        .recording-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+
+        .waveform-bar {
+            animation: wave 1.2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 8px; }
+            50% { height: 32px; }
+        }
+
+        .card-glow {
+            box-shadow: 0 0 20px rgba(74, 158, 229, 0.1);
+        }
+    </style>
+</head>
+<body class="sophisticated-gradient text-on-background min-h-screen font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/60 backdrop-blur-xl border-b border-outline-variant/20">
+<div class="flex justify-between items-center px-gutter py-4 max-w-screen-md mx-auto">
+<div class="font-display-lg text-headline-lg md:text-display-lg text-primary flex items-center gap-2">
+            TBCheck
+        </div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 hover:text-primary-fixed-dim transition-colors text-3xl" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden lg:flex flex-col p-4 h-full w-64 fixed left-0 top-0 sidebar-gradient border-r border-outline-variant/30 shadow-xl z-40 pt-24">
+<div class="mb-8 px-4">
+<h2 class="font-headline-md text-headline-md text-primary">TB Screening</h2>
+<p class="text-on-surface-variant font-label-md text-label-md mt-1">Wizard Progress</p>
+</div>
+<ul class="flex flex-col gap-2">
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/40 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Consent</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/40 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">Clinical Form</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-on-primary transition-all duration-200 cursor-pointer shadow-md">
+<span class="material-symbols-outlined" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-label-md text-label-md font-bold">Audio Recording</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/40 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-label-md text-label-md">Processing</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/40 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Results</span>
+</div>
+</li>
+</ul>
+</nav>
+<!-- Main Content -->
+<main class="pt-[72px] pb-[96px] lg:pl-64 flex flex-col min-h-screen" style="padding-top: 72px;">
+<!-- Disclaimer Banner -->
+<div class="w-full bg-[#F59E0B] text-[#0F1419] py-3 px-4 text-center font-label-md text-label-md z-30 shadow-sm sticky top-[72px]" style="top: 104px; margin-top: 24px;">
+        Peringatan: Ini bukan diagnosis medis. Hasil skrining memerlukan konfirmasi dokter.
+    </div>
+<div class="flex-1 w-full max-w-[640px] mx-auto px-md md:px-lg mt-md flex flex-col mt-8">
+<!-- Step Indicator -->
+<div class="flex gap-2 w-full mb-xl">
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-50 recording-pulse"></div>
+</div>
+<div class="h-1.5 flex-1 bg-outline-variant/30 rounded-full"></div>
+<div class="h-1.5 flex-1 bg-outline-variant/30 rounded-full"></div>
+</div>
+<div class="mb-md">
+<h1 class="font-headline-lg-mobile md:text-headline-lg text-primary mb-2">Rekam Batuk</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Langkah 3 dari 5</p>
+</div>
+<!-- Instruction Card -->
+<div class="glass-panel card-glow rounded-xl p-6 mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Instruksi Perekaman</h3>
+<ul class="flex flex-col gap-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" data-icon="volume_off">volume_off</span>
+<span>Pindah ke ruangan yang tenang dan minim kebisingan.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" data-icon="settings_cell">settings_cell</span>
+<span>Pegang perangkat sekitar 20-30 cm dari mulut Anda.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" data-icon="record_voice_over">record_voice_over</span>
+<span>Tekan tombol rekam, tarik napas dalam, dan <strong class="text-on-surface">batuk sebanyak 3 kali</strong> dengan jelas.</span>
+</li>
+</ul>
+</div>
+<!-- Recording Interaction Area -->
+<div class="flex-1 flex flex-col items-center justify-center min-h-[300px] bg-white/40 backdrop-blur-sm rounded-xl border border-white/60 card-glow p-6 relative overflow-hidden">
+<!-- Initial / Recording State -->
+<div class="flex flex-col items-center w-full transition-opacity duration-300" id="recording-state">
+<div class="text-center mb-8">
+<p class="font-label-md text-label-md text-primary tracking-widest uppercase" id="recording-status">Siap Merekam</p>
+<p class="font-headline-lg-mobile md:text-headline-lg text-on-surface mt-2 opacity-0 transition-opacity" id="recording-timer">00:00</p>
+</div>
+<button aria-label="Mulai Merekam" class="w-24 h-24 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-lg hover:brightness-105 transition-all active:scale-95 group relative z-10" id="btn-record">
+<span class="material-symbols-outlined text-5xl transition-transform group-hover:scale-110" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+<div class="absolute inset-0 rounded-full border-2 border-primary-container opacity-0" id="record-ring"></div>
+</button>
+<p class="font-body-md text-body-md text-on-surface-variant mt-6 text-center max-w-[250px]">
+                    Tekan ikon mikrofon untuk memulai
+                </p>
+</div>
+<!-- Playback State (Hidden initially) -->
+<div class="absolute inset-0 flex flex-col items-center justify-center bg-white/60 opacity-0 pointer-events-none transition-opacity duration-300 z-20 p-6" id="playback-state">
+<div class="text-center mb-8 w-full">
+<p class="font-label-md text-label-md text-primary tracking-widest uppercase mb-4">Rekaman Selesai</p>
+<!-- Visualizer -->
+<div class="flex items-center justify-center gap-1 h-12 w-full max-w-[200px] mx-auto mb-6">
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.1s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.3s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.0s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.4s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.2s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.5s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.1s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.6s"></div>
+<div class="w-1.5 bg-primary rounded-full waveform-bar" style="animation-delay: 0.2s"></div>
+</div>
+<div class="flex items-center justify-between w-full max-w-[280px] mx-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant">00:00</span>
+<div class="flex-1 mx-3 h-1 bg-outline-variant/30 rounded-full overflow-hidden">
+<div class="w-1/3 h-full bg-primary rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">00:08</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-14 h-14 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary/10 transition-colors active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<button class="mt-8 px-6 py-2 rounded-full border border-primary text-primary font-label-md text-label-md hover:bg-primary/5 transition-colors active:scale-95 flex items-center gap-2" id="btn-rerecord">
+<span class="material-symbols-outlined text-xl" data-icon="replay">replay</span>
+                    Rekam Ulang
+                </button>
+</div>
+</div>
+<!-- Desktop Action Buttons -->
+<div class="hidden lg:flex justify-between items-center mt-xl pt-4 border-t border-outline-variant/30">
+<button class="px-8 py-3 rounded-full border border-outline text-on-surface-variant font-label-md text-label-md hover:bg-white/40 transition-colors">
+                Kembali
+            </button>
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:brightness-110 shadow-md transition-all opacity-50 cursor-not-allowed" id="btn-analyze-desktop">
+                Analisis
+            </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-2xl bg-white/80 backdrop-blur-2xl border-t border-outline-variant/20 shadow-[0_-4px_24px_rgba(0,98,157,0.08)]">
+<div class="flex justify-between items-center px-gutter py-4 max-w-screen-md mx-auto">
+<button class="flex flex-col items-center justify-center text-on-surface-variant border border-outline px-8 py-3 rounded-full hover:bg-white/40 active:scale-[0.98] transition-all">
+<span class="font-label-md text-label-md">Back</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-8 py-3 shadow-md hover:brightness-110 active:scale-[0.98] transition-transform opacity-50 pointer-events-none" id="btn-analyze-mobile">
+<span class="font-label-md text-label-md">Next</span>
+</button>
+</div>
+</nav>
+<script>
+    // Simple Interaction Logic for Demonstration
+    const btnRecord = document.getElementById('btn-record');
+    const recordRing = document.getElementById('record-ring');
+    const recordingStatus = document.getElementById('recording-status');
+    const recordingTimer = document.getElementById('recording-timer');
+    const iconMic = btnRecord.querySelector('.material-symbols-outlined');
+    
+    const stateRecording = document.getElementById('recording-state');
+    const statePlayback = document.getElementById('playback-state');
+    const btnRerecord = document.getElementById('btn-rerecord');
+    
+    const btnAnalyzeDesktop = document.getElementById('btn-analyze-desktop');
+    const btnAnalyzeMobile = document.getElementById('btn-analyze-mobile');
+
+    let isRecording = false;
+    let timerInterval;
+    let seconds = 0;
+
+    btnRecord.addEventListener('click', () => {
+        if (!isRecording) {
+            // Start Recording
+            isRecording = true;
+            btnRecord.classList.add('bg-error', 'text-on-error');
+            btnRecord.classList.remove('bg-primary-container', 'text-on-primary-container');
+            recordRing.classList.add('recording-pulse');
+            iconMic.setAttribute('data-icon', 'stop');
+            iconMic.textContent = 'stop';
+            
+            recordingStatus.textContent = 'Merekam...';
+            recordingStatus.classList.add('text-error');
+            recordingTimer.classList.remove('opacity-0');
+            
+            seconds = 0;
+            recordingTimer.textContent = '00:00';
+            timerInterval = setInterval(() => {
+                seconds++;
+                const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const s = (seconds % 60).toString().padStart(2, '0');
+                recordingTimer.textContent = `${m}:${s}`;
+                
+                // Auto-stop after 8 seconds for demo
+                if (seconds >= 8) {
+                    stopRecording();
+                }
+            }, 1000);
+
+        } else {
+            stopRecording();
+        }
+    });
+
+    function stopRecording() {
+        clearInterval(timerInterval);
+        isRecording = false;
+        
+        // Show Playback State
+        stateRecording.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            statePlayback.classList.remove('opacity-0', 'pointer-events-none');
+            
+            // Enable Next/Analyze buttons
+            btnAnalyzeDesktop.classList.remove('opacity-50', 'cursor-not-allowed');
+            btnAnalyzeMobile.classList.remove('opacity-50', 'pointer-events-none');
+        }, 300);
+    }
+
+    btnRerecord.addEventListener('click', () => {
+        // Reset to Initial State
+        statePlayback.classList.add('opacity-0', 'pointer-events-none');
+        
+        btnRecord.classList.remove('bg-error', 'text-on-error');
+        btnRecord.classList.add('bg-primary-container', 'text-on-primary-container');
+        recordRing.classList.remove('recording-pulse');
+        iconMic.setAttribute('data-icon', 'mic');
+        iconMic.textContent = 'mic';
+        
+        recordingStatus.textContent = 'Siap Merekam';
+        recordingStatus.classList.remove('text-error');
+        recordingTimer.classList.add('opacity-0');
+        
+        // Disable Next/Analyze buttons
+        btnAnalyzeDesktop.classList.add('opacity-50', 'cursor-not-allowed');
+        btnAnalyzeMobile.classList.add('opacity-50', 'pointer-events-none');
+        
+        setTimeout(() => {
+            stateRecording.classList.remove('opacity-0', 'pointer-events-none');
+        }, 300);
+    });
+</script>
+</body></html>

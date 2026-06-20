@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TBCheck - Pemrosesan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#4a9ee5",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c0c7d2",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0b1c30",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#4fdbc8",
+                        "primary-fixed": "#cfe5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#004a78",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "secondary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-primary": "#99cbff",
+                        "background": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#dae2fd",
+                        "on-secondary-container": "#5c647a",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface-variant": "#404750",
+                        "secondary": "#565e74",
+                        "tertiary-fixed": "#71f8e4",
+                        "on-background": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary": "#006b5f",
+                        "on-tertiary-container": "#003731",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#00629d",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#00201c",
+                        "outline": "#707882",
+                        "primary": "#00629d",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "primary-fixed-dim": "#99cbff",
+                        "on-primary-container": "#003355",
+                        "on-primary-fixed": "#001d33",
+                        "tertiary-container": "#00ab9a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "xl": "40px",
+                        "gutter": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Glass Card with soft blue glow */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 98, 157, 0.1);
+            box-shadow: 0 8px 32px -4px rgba(0, 98, 157, 0.08), 0 4px 12px -2px rgba(0, 98, 157, 0.04);
+        }
+        
+        @keyframes subtle-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.98); }
+        }
+        .animate-subtle-pulse {
+            animation: subtle-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+        
+        /* Main Page Background Gradient */
+        .ambient-bg {
+            background: linear-gradient(to bottom, #eff4ff 0%, #f8f9ff 100%);
+        }
+
+        /* Sidebar Gradient */
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #e5eeff 0%, #eff4ff 100%);
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-sans antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sidebar with distinct light blue fill -->
+<nav class="hidden lg:flex flex-col p-4 sidebar-gradient shadow-xl border-r border-primary/10 h-full w-64 fixed left-0 top-0 z-40 transition-all duration-200">
+<div class="mb-8 px-4 mt-2">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">TB Screening</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Wizard Progress</p>
+</div>
+<ul class="space-y-2 flex-1">
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 cursor-default opacity-60">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Consent</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 cursor-default opacity-60">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Clinical Form</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 cursor-default opacity-60">
+<span class="material-symbols-outlined">mic</span>
+<span class="font-label-md text-label-md">Audio Recording</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-lg transition-all duration-200 shadow-md relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-white/30"></div>
+<span class="material-symbols-outlined fill-icon animate-pulse">query_stats</span>
+<span class="font-label-md text-label-md font-bold">Processing</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant transition-colors duration-200 cursor-default opacity-40">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Results</span>
+</div>
+</li>
+</ul>
+<div class="mt-auto border-t border-primary/10 pt-4 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-primary/20">
+<span class="material-symbols-outlined text-on-primary-container">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">User Profile</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Pasien Terdaftar</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col relative w-full lg:ml-64 ambient-bg min-h-screen">
+<header class="fixed top-0 w-full z-50 bg-surface-container-low/80 backdrop-blur-xl shadow-sm border-b border-primary/10 lg:w-[calc(100%-16rem)] transition-all duration-300">
+<div class="flex justify-between items-center px-gutter py-4 max-w-screen-md mx-auto lg:max-w-none lg:px-lg">
+<div class="font-display-lg text-headline-lg md:text-display-lg text-primary flex items-center gap-2 tracking-tight">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">health_and_safety</span>
+                    TBCheck
+                </div>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary-container/30">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-20 md:mt-24 mb-8 px-4 md:px-8 flex flex-col items-center justify-center w-full max-w-screen-sm mx-auto relative z-10">
+<!-- Wizard Step Indicator -->
+<div class="w-full flex items-center justify-between mb-8 gap-2">
+<div class="h-2 flex-1 rounded-full bg-primary overflow-hidden shadow-sm"></div>
+<div class="h-2 flex-1 rounded-full bg-primary overflow-hidden shadow-sm"></div>
+<div class="h-2 flex-1 rounded-full bg-primary overflow-hidden shadow-sm"></div>
+<div class="h-2 flex-1 rounded-full bg-primary-container relative overflow-hidden animate-subtle-pulse shadow-sm">
+<div class="h-full bg-primary w-[70%] rounded-full"></div>
+<div class="absolute inset-0 bg-primary/20 animate-pulse rounded-full"></div>
+</div>
+<div class="h-2 flex-1 rounded-full bg-surface-container-highest overflow-hidden"></div>
+</div>
+<p class="font-label-sm text-label-sm text-primary mb-8 uppercase tracking-widest w-full text-center font-bold">Langkah 4 dari 5</p>
+<!-- Central Glass Card -->
+<div class="glass-card w-full rounded-xl p-8 md:p-12 flex flex-col items-center relative overflow-hidden border border-primary/20">
+<!-- Decorative background elements -->
+<div class="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 -left-20 w-40 h-40 bg-primary-container/30 rounded-full blur-3xl"></div>
+<!-- Animated Loading Graphic -->
+<div class="relative w-32 h-32 mb-8 flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full text-primary/20 animate-spin-slow" fill="none" viewbox="0 0 100 100">
+<circle cx="50" cy="50" r="48" stroke="currentColor" stroke-dasharray="10 4" stroke-width="2"></circle>
+</svg>
+<svg class="absolute inset-0 w-full h-full text-primary animate-spin" fill="none" style="animation-duration: 2s;" viewbox="0 0 100 100">
+<path d="M50 2 A48 48 0 0 1 98 50" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg border border-primary/10 z-10 relative">
+<span class="material-symbols-outlined text-primary fill-icon text-3xl animate-pulse">model_training</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-lg-mobile md:text-headline-md text-on-surface mb-2 text-center tracking-tight font-bold">Menyiapkan analisis...</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-8 max-w-[280px]">Algoritma kami sedang memproses data klinis dan rekaman suara Anda.</p>
+<!-- Progress Bar -->
+<div class="w-full mb-6">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Progres Keseluruhan</span>
+<span class="font-label-md text-label-md text-primary font-bold">70%</span>
+</div>
+<div class="h-3 w-full bg-primary-container/20 rounded-full overflow-hidden shadow-inner border border-primary/5">
+<div class="h-full bg-gradient-to-r from-primary-container to-primary w-[70%] rounded-full relative transition-all duration-1000 ease-out shadow-sm">
+<div class="absolute top-0 left-0 bottom-0 w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+</div>
+<!-- Status Checklist -->
+<div class="w-full bg-primary-container/5 rounded-lg p-4 border border-primary/10">
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined fill-icon text-primary mt-0.5">check_circle</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Memproses audio...</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Rekaman divalidasi</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined fill-icon text-primary mt-0.5">check_circle</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Mengekstrak fitur...</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Pola pernapasan diisolasi</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary animate-spin mt-0.5" style="font-variation-settings: 'wght' 600">autorenew</span>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary font-bold">Menjalankan analisis...</p>
+<p class="font-label-sm text-label-sm text-primary/70 mt-0.5">Sedang mengevaluasi risiko</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Warning Banner -->
+<div class="mt-8 w-full bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3 shadow-md backdrop-blur-sm">
+<span class="material-symbols-outlined text-amber-600 fill-icon mt-0.5 flex-shrink-0">info</span>
+<div>
+<p class="font-label-md text-label-md text-amber-800 font-bold mb-1">Informasi Penting</p>
+<p class="font-body-md text-body-md text-amber-900 text-sm leading-relaxed">
+                        Hasil ini perlu dikonfirmasi di fasilitas kesehatan. Ini bukan diagnosis medis yang definitif.
+                    </p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

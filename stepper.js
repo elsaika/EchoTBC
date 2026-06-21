@@ -1,10 +1,17 @@
 /*
-  Stepper TBCheck — indikator langkah yang dipakai di semua layar.
+  Stepper TBCheck — indikator langkah yang dipakai di semua layar + Konfigurasi Pusat API.
   Cara pakai di tiap HTML:
     <div id="tb-stepper" data-step="1"></div>   <- ganti angka sesuai layar
     <script src="stepper.js"></script>
   Angka data-step: 1=Persetujuan, 2=Data Klinis, 3=Rekam, 4=Proses, 5=Hasil
 */
+
+// =====================================================================
+// 🚀 KONFIGURASI PUSAT API BACKEND (HUGGING FACE)
+// =====================================================================
+// Tempel Direct URL dari Hugging Face kamu di sini (tanpa tanda garis miring '/' di ujungnya)
+window.API_BASE_URL = "https://elsaikar-echotbc.hf.space";
+
 (function () {
   const STEPS = [
     { label: "Persetujuan", icon: "verified_user" },
@@ -25,7 +32,7 @@
       '<div class="tb-stepper-head">' +
       '<div class="tb-stepper-brand"><span class="material-symbols-outlined">medical_services</span> EchoTBC </div>' +
       '<div class="tb-stepper-sub">Dengar, Kenali, Cegah</div>' +
-      "</div><ol class=\"tb-stepper-list\">";
+      '</div><ol class="tb-stepper-list">';
 
     STEPS.forEach((s, i) => {
       const n = i + 1;
@@ -35,16 +42,24 @@
           ? '<span class="material-symbols-outlined">check</span>'
           : n;
       vert +=
-        '<li class="tb-step tb-step-' + state + '" aria-current="' +
-        (state === "active" ? "step" : "false") + '">' +
-        '<span class="tb-step-circle">' + inner + "</span>" +
-        '<span class="tb-step-label">' + s.label + "</span>" +
+        '<li class="tb-step tb-step-' +
+        state +
+        '" aria-current="' +
+        (state === "active" ? "step" : "false") +
+        '">' +
+        '<span class="tb-step-circle">' +
+        inner +
+        "</span>" +
+        '<span class="tb-step-label">' +
+        s.label +
+        "</span>" +
         "</li>";
     });
     vert += "</ol></nav>";
 
     // ---------- Bar HORIZONTAL (mobile) ----------
-    let horiz = '<div class="tb-stepper-horizontal" aria-label="Langkah skrining">';
+    let horiz =
+      '<div class="tb-stepper-horizontal" aria-label="Langkah skrining">';
     STEPS.forEach((s, i) => {
       const n = i + 1;
       const state = n < current ? "done" : n === current ? "active" : "todo";
@@ -53,9 +68,15 @@
           ? '<span class="material-symbols-outlined">check</span>'
           : n;
       horiz +=
-        '<div class="tb-hstep tb-step-' + state + '">' +
-        '<span class="tb-step-circle">' + inner + "</span>" +
-        '<span class="tb-hstep-label">' + s.label + "</span>" +
+        '<div class="tb-hstep tb-step-' +
+        state +
+        '">' +
+        '<span class="tb-step-circle">' +
+        inner +
+        "</span>" +
+        '<span class="tb-hstep-label">' +
+        s.label +
+        "</span>" +
         "</div>";
       if (n < STEPS.length) horiz += '<span class="tb-hstep-line"></span>';
     });

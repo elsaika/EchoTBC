@@ -3,7 +3,7 @@
 <html lang="id"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Skrining Risiko TB - Persetujuan</title>
+<title>EchoTBC- Persetujuan</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
@@ -135,45 +135,15 @@
 <header class="bg-surface-container-low/80 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-outline-variant/20 shadow-sm flex justify-between items-center px-gutter py-4 max-w-screen-md mx-auto lg:hidden">
 <div class="font-headline-md text-headline-md-mobile text-primary flex items-center gap-2">
 <span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
-            TBCheck
+            EchoTBC
         </div>
 <div class="flex items-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95">
 <span class="material-symbols-outlined text-3xl" data-icon="account_circle">account_circle</span>
 </div>
 </header>
 <!-- SideNavBar (Desktop) -->
-<nav class="bg-sidebar-gradient h-full w-64 fixed left-0 top-0 border-r border-outline-variant/20 shadow-lg hidden lg:flex flex-col p-4 z-40">
-<div class="mb-8 px-4">
-<h1 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
-<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
-                TBCheck
-            </h1>
-<p class="font-label-sm text-label-sm text-on-surface-variant mt-2 uppercase tracking-wider">Wizard Progress</p>
-<p class="font-body-md text-body-md text-on-surface mt-1 font-semibold">TB Screening</p>
-</div>
-<ul class="flex flex-col gap-2">
-<li class="bg-primary text-on-primary rounded-xl p-3 flex items-center gap-3 transition-all duration-200 cursor-pointer shadow-md">
-<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
-<span class="font-label-md text-label-md">Consent</span>
-</li>
-<li class="text-on-surface-variant hover:bg-white/40 rounded-xl p-3 flex items-center gap-3 transition-all duration-200 cursor-pointer">
-<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
-<span class="font-label-md text-label-md">Clinical Form</span>
-</li>
-<li class="text-on-surface-variant hover:bg-white/40 rounded-xl p-3 flex items-center gap-3 transition-all duration-200 cursor-pointer">
-<span class="material-symbols-outlined" data-icon="mic">mic</span>
-<span class="font-label-md text-label-md">Audio Recording</span>
-</li>
-<li class="text-on-surface-variant hover:bg-white/40 rounded-xl p-3 flex items-center gap-3 transition-all duration-200 cursor-pointer">
-<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
-<span class="font-label-md text-label-md">Processing</span>
-</li>
-<li class="text-on-surface-variant hover:bg-white/40 rounded-xl p-3 flex items-center gap-3 transition-all duration-200 cursor-pointer">
-<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
-<span class="font-label-md text-label-md">Results</span>
-</li>
-</ul>
-</nav>
+<div id="tb-stepper" data-step="1"></div>
+<script src="stepper.js"></script>
 <!-- Main Content Canvas -->
 <main class="flex-1 lg:ml-64 flex flex-col relative w-full max-w-screen-md mx-auto min-h-screen pt-[72px] lg:pt-0 pb-32">
 <!-- Step Indicator -->
@@ -189,7 +159,7 @@
 <!-- Disclaimer Banner -->
 <div class="bg-tertiary text-on-tertiary px-4 py-3 font-label-md text-label-md flex justify-center items-center gap-2 w-full text-center sticky top-[76px] lg:top-1 z-30 shadow-md">
 <span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
-            Ini bukan diagnosis medis
+            Ini bukan diagnosis medis. Hasil skrining memerlukan konfirmasi dokter.
         </div>
 <div class="px-md lg:px-lg py-xl flex-1 flex flex-col gap-xl">
 <!-- Header Section -->
@@ -198,10 +168,10 @@
 <span class="material-symbols-outlined text-[40px] text-primary" data-icon="pulmonology">pulmonology</span>
 </div>
 <h1 class="font-headline-lg-mobile lg:font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-                    Skrining Risiko TB
+                    EchoTBC
                 </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
-                    Analisis awal melalui rekaman batuk dan riwayat gejala Anda.
+                    Early Cough Hearing & Observation for TBC
                 </p>
 </div>
 <!-- Info Card -->
@@ -213,11 +183,11 @@
 <ul class="flex flex-col gap-4 font-body-md text-body-md text-on-surface-variant">
 <li class="flex items-start gap-3">
 <span class="material-symbols-outlined text-primary/80 mt-0.5 text-[20px]" data-icon="check_circle">check_circle</span>
-<span>Aplikasi ini menggunakan teknologi AI untuk mendeteksi pola yang berhubungan dengan risiko Tuberkulosis.</span>
+<span>Aplikasi ini digunakan untuk mendeteksi pola risiko Tuberkulosis dengan deep learning.</span>
 </li>
 <li class="flex items-start gap-3">
 <span class="material-symbols-outlined text-error mt-0.5 text-[20px]" data-icon="cancel">cancel</span>
-<span><strong>Bukan pengganti dokter.</strong> Hasil dari sistem ini tidak dapat digunakan sebagai konfirmasi medis atau resep pengobatan.</span>
+<span> Hasil dari sistem ini memerlukan konfirmasi dokter untuk pengobatan lebih lanjut.</span>
 </li>
 <li class="flex items-start gap-3">
 <span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]" data-icon="lock">lock</span>
@@ -236,16 +206,7 @@
 <div class="w-6 h-6 rounded border-2 border-outline-variant flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
 <span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 transition-opacity" data-icon="check" data-weight="fill">check</span>
 </div>
-<span class="font-body-md text-body-md text-on-surface flex-1">Saya setuju audio batuk saya direkam untuk keperluan analisis.</span>
-</div>
-</label>
-<label class="relative flex items-center cursor-pointer group">
-<input class="peer sr-only checkbox-custom" required="" type="checkbox"/>
-<div class="w-full glass-card touch-target rounded-2xl flex items-center px-4 py-3 gap-4 border border-outline-variant/30 transition-all group-hover:border-primary/50 group-hover:bg-white/80">
-<div class="w-6 h-6 rounded border-2 border-outline-variant flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
-<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 transition-opacity" data-icon="check" data-weight="fill">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface flex-1">Saya mengerti dan setuju data diproses secara lokal di perangkat saya.</span>
+<span class="font-body-md text-body-md text-on-surface flex-1">Saya setuju suara batuk dan gejala klinis saya digunakan untuk keperluan analisis.</span>
 </div>
 </label>
 <label class="relative flex items-center cursor-pointer group">
@@ -257,6 +218,15 @@
 <span class="font-body-md text-body-md text-on-surface flex-1">Saya memahami sepenuhnya bahwa ini <strong>bukan diagnosis medis</strong>.</span>
 </div>
 </label>
+<label class="relative flex items-center cursor-pointer group">
+<input class="peer sr-only checkbox-custom" required="" type="checkbox"/>
+<div class="w-full glass-card touch-target rounded-2xl flex items-center px-4 py-3 gap-4 border border-outline-variant/30 transition-all group-hover:border-primary/50 group-hover:bg-white/80">
+<div class="w-6 h-6 rounded border-2 border-outline-variant flex items-center justify-center peer-checked:bg-primary peer-checked:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 transition-opacity" data-icon="check" data-weight="fill">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface flex-1">Saya memahami sepenuhnya disclaimer ilmiah dan ketentuan tambahan.</span>
+</div>
+</label>
 </div>
 <!-- Scientific Disclaimer Footer -->
 <details class="group border-t border-outline-variant/20 pt-4 mt-4">
@@ -265,7 +235,7 @@
                     <span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
 </summary>
 <div class="pt-4 font-body-md text-body-md text-on-surface-variant/80 text-sm pb-4 px-2">
-<p class="mb-3">Sistem ini dikembangkan berdasarkan model machine learning yang dilatih dengan data akustik batuk pasien TB. Akurasi dapat bervariasi bergantung pada kualitas mikrofon, lingkungan sekitar, dan kondisi individu.</p>
+<p class="mb-3">Sistem ini dikembangkan berdasarkan model deep learning yang dilatih dengan data suara batuk pasien TBC. Akurasi dapat bervariasi bergantung pada kualitas mikrofon, lingkungan sekitar, dan kondisi individu.</p>
 <p>Jika Anda mengalami gejala seperti batuk lebih dari 2 minggu, batuk berdarah, penurunan berat badan, atau berkeringat di malam hari, segera konsultasikan dengan fasilitas layanan kesehatan terdekat terlepas dari hasil skrining ini.</p>
 </div>
 </details>
@@ -274,28 +244,58 @@
 <!-- Bottom Action Bar -->
 <div class="fixed bottom-0 w-full lg:w-[calc(100%-16rem)] bg-surface-container-low/90 backdrop-blur-2xl border-t border-outline-variant/20 px-md lg:px-lg py-4 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] right-0">
 <div class="max-w-screen-md flex justify-start">
-<button class="bg-primary text-on-primary font-label-md text-label-md h-[56px] rounded-2xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_16px_rgba(0,98,157,0.25)] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none px-xl">
+<button id="btn-mulai" class="bg-primary text-on-primary font-label-md text-label-md h-[56px] rounded-2xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_16px_rgba(0,98,157,0.25)] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none px-xl">
 <span>Mulai Skrining</span>
 <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
 </button>
 </div>
 </div>
 <script>
-        // Simple logic to enable/disable button based on checkboxes
         document.addEventListener('DOMContentLoaded', () => {
             const checkboxes = document.querySelectorAll('.checkbox-custom');
-            const submitBtn = document.querySelector('button');
-            
+            const submitBtn = document.getElementById('btn-mulai');
+
+            // Atur tampilan satu checkbox secara eksplisit (tidak bergantung peer-checked)
+            const updateTampilan = (cb) => {
+                // struktur: <input> -> <div kartu> -> <div kotak> (anak pertama) -> <span check>
+                const kartu = cb.nextElementSibling;
+                if (!kartu) return;
+                const kotak = kartu.querySelector('div');      // kotak kecil 24x24
+                const ikon = kartu.querySelector('span.material-symbols-outlined');
+                if (cb.checked) {
+                    if (kotak) {
+                        kotak.classList.add('bg-primary', 'border-primary');
+                        kotak.classList.remove('border-outline-variant');
+                    }
+                    if (ikon) ikon.classList.replace('opacity-0', 'opacity-100');
+                } else {
+                    if (kotak) {
+                        kotak.classList.remove('bg-primary', 'border-primary');
+                        kotak.classList.add('border-outline-variant');
+                    }
+                    if (ikon) ikon.classList.replace('opacity-100', 'opacity-0');
+                }
+            };
+
             const checkState = () => {
                 const allChecked = Array.from(checkboxes).every(cb => cb.checked);
                 submitBtn.disabled = !allChecked;
             };
 
             checkboxes.forEach(cb => {
-                cb.addEventListener('change', checkState);
+                cb.addEventListener('change', () => {
+                    updateTampilan(cb);
+                    checkState();
+                });
             });
-            
-            checkState(); // Initial check
+
+            checkState(); // kondisi awal: tombol nonaktif
+
+            submitBtn.addEventListener('click', () => {
+                if (!submitBtn.disabled) {
+                    window.location.href = 'klinis.html';
+                }
+            });
         });
-    </script>
+</script>
 </body></html>

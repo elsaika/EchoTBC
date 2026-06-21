@@ -1,8 +1,9 @@
 {
-  "sample_rate": 16000,
-  "duration": 0.5,
-  "n_mels": 128,
-  "n_mfcc": 100,
-  "n_fft": 512,
-  "hop_length": 128
+    "sample_rate": 16000,
+    "duration": 0.5,
+    "n_mels": 128,
+    "n_mfcc": 40,
+    "n_fft": 512,
+    "hop_length": 128,
+    "optimal_threshold": 0.4
 }
